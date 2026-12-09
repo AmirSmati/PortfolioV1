@@ -85,47 +85,58 @@ function MouseFollower() {
   );
 }
 
-function ScrollIndicator() {
-  return (
-    <motion.div
-      className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-faint font-mono text-xs"
-      animate={{ y: [0, 10, 0] }}
-      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <span className="flex items-center gap-1">
-        <span>Scroll</span>
-        <motion.div
-          className="w-px h-4 bg-line"
-          animate={{ scaleY: [1, 0.3, 1] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        />
-      </span>
-      <motion.div
-        className="w-6 h-10 border border-line/50 rounded-full flex justify-center pt-1.5"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <div className="w-1.5 h-1.5 rounded-full bg-accent/50" />
-      </motion.div>
-    </motion.div>
-  );
-}
 
-function StatPill({ icon: Icon, label, value, delay }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; delay: number }) {
+function StatPill({ icon: Icon, label, value, delay, accentColor = "accent" }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; delay: number; accentColor?: "accent" | "accent-secondary" | "acid" }) {
+  const colorMap = {
+    accent: { bg: "bg-accent", border: "border-accent", text: "text-accent", glow: "shadow-accent" },
+    "accent-secondary": { bg: "bg-accent-secondary", border: "border-accent-secondary", text: "text-accent-secondary", glow: "shadow-accent-secondary" },
+    acid: { bg: "bg-acid", border: "border-acid", text: "text-acid", glow: "shadow-acid" },
+  };
+  const c = colorMap[accentColor];
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={{ y: -4, scale: 1.02 }}
       transition={{ delay, duration: 0.6, ease: "easeOut" }}
-      className="group relative px-5 py-4 rounded-xl bg-surface/50 border border-line/50 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5 transition-all min-w-[140px]"
+      className="group relative w-full px-8 py-5 rounded-2xl"
+      style={{
+        background: "linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%)",
+        border: "1px solid",
+        borderColor: "rgb(51 65 85 / 0.5)",
+        boxShadow: "0 4px 24px -4px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.03)",
+      }}
     >
-      <div className="flex items-center gap-2 mb-2">
-        <div className="p-2 rounded-lg bg-accent/10 border border-accent/20 group-hover:bg-accent/20 transition-colors">
-          <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
+      {/* Subtle accent top border */}
+      <div
+        className="absolute top-0 left-4 right-4 h-0.5 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: `linear-gradient(90deg, transparent, rgb(var(--color-${accentColor}-rgb)), transparent)` }}
+      />
+
+      {/* Background glow on hover */}
+      <div
+        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl"
+        style={{ background: `var(--color-${accentColor})`, filter: "blur(48px)", opacity: 0.08 }}
+      />
+
+      <div className="relative flex flex-col items-start">
+        <div className="flex items-center gap-2.5 mb-2.5">
+          <motion.div
+            whileHover={{ scale: 1.1, rotate: 3 }}
+            transition={{ type: "spring", stiffness: 400, damping: 17 }}
+            className="p-2.5 rounded-xl transition-all duration-300"
+            style={{
+              background: "rgba(59, 130, 246, 0.08)",
+              border: "1px solid rgba(59, 130, 246, 0.15)",
+            }}
+          >
+            <Icon className={`h-5 w-5 ${c.text}`} aria-hidden="true" />
+          </motion.div>
+          <span className="font-mono text-[11px] uppercase tracking-wider text-faint">{label}</span>
         </div>
-        <span className="font-mono text-xs text-faint">{label}</span>
+        <p className="font-display text-2xl font-medium text-text leading-none tracking-tight">{value}</p>
       </div>
-      <p className="font-display text-lg font-medium text-text">{value}</p>
     </motion.div>
   );
 }
@@ -205,11 +216,13 @@ export function HeroSection() {
             at the University of Passau, building intelligent systems, investigating
             complex technical problems, and working with modern AI infrastructure.
           </p>
+          <br />
           <p className="text-lg md:text-xl text-muted leading-relaxed max-w-xl border-l-2 border-accent/30 pl-4">
             My work spans agent orchestration, multi-agent simulations, context
             engineering, and LLM infrastructure—focusing on the engineering behind
             AI systems, not merely how to use AI APIs.
           </p>
+          <br />
         </motion.div>
 
         {/* CTA Buttons */}
@@ -253,12 +266,13 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.8, ease: "easeOut" }}
-          className="mt-16 pt-12 border-t border-line flex flex-wrap items-center gap-4"
+          className="mt-16 pt-12 border-t border-line"
         >
-          <StatPill icon={Code2} label="Projects" value="7" delay={0.75} />
-          <StatPill icon={Brain} label="Research" value="2" delay={0.8} />
-          <StatPill icon={GitBranch} label="Open Source" value="5" delay={0.85} />
-          <StatPill icon={Zap} label="Years Exp." value="4+" delay={0.9} />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <StatPill icon={Code2} label="Projects" value="7" delay={0.75} accentColor="accent" />
+            <StatPill icon={Brain} label="Research" value="2" delay={0.8} accentColor="accent-secondary" />
+            <StatPill icon={GitBranch} label="Open Source" value="1" delay={0.85} accentColor="acid" />
+          </div>
         </motion.div>
 
         {/* Focus Cards - Enhanced */}
@@ -335,8 +349,6 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Scroll indicator */}
-        <ScrollIndicator />
       </div>
     </section>
   );
