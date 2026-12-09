@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0c10;
+  --color-surface: #11151c;
+  --color-panel: #161b24;
+  --color-line: #1e242e;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-faint: #64748b;
+  --color-accent: #3b82f6;
+  --color-accent-secondary: #8b5cf6;
+  --color-acid: #10b981;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth transitions for interactive elements */
+a, button, .group {
+  transition: all 0.2s ease-in-out;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Outlined display text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-text);
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(to right, var(--color-accent), var(--color-accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Faint fixed column rules across the page */
+.column-rules {
+  background-image: linear-gradient(to right, rgba(232, 234, 239, 0.04) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+}
+@media (max-width: 1024px) {
+  .column-rules {
+    background-size: calc(100% / 4) 100%;
+  }
+}
+@media (max-width: 640px) {
+  .column-rules {
+    background-size: calc(100% / 2) 100%;
+  }
+}
+
+/* Thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border: 2px solid var(--color-ink);
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

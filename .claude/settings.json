@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "tool": "Edit",
+        "command": "npm run format --if-present"
+      },
+      {
+        "tool": "Write",
+        "command": "npx tsc --noEmit"
+      }
+    ]
+  }
+}
