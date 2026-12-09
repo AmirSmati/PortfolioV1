@@ -34,12 +34,16 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
     notFound();
   }
 
+  // Interactive charts (have `chart` property - xychart-beta bar/line charts)
   const charts = research.mermaidDiagrams
     ?.map((d) => {
       const chart = (d as any).chart;
       return chart ? { title: d.title as string, chart } : null;
     })
     .filter((c): c is { title: string; chart: any } => c !== null) || [];
+
+  // Mermaid diagrams only (no `chart` property - flowcharts, graphs)
+  const mermaidOnly = research.mermaidDiagrams?.filter((d) => !(d as any).chart) || [];
 
   return (
     <>
@@ -127,12 +131,11 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
 
           {charts.length > 0 && <ChartsRenderer charts={charts as any} />}
 
-          {research.mermaidDiagrams && (
-            <MermaidDiagrams diagrams={research.mermaidDiagrams} />
+          {mermaidOnly.length > 0 && (
+            <MermaidDiagrams diagrams={mermaidOnly} />
           )}
         </div>
       </main>
-      <SiteFooter />
     </>
   );
 }

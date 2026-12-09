@@ -328,7 +328,7 @@ export default function ContactPage() {
           className="max-w-2xl space-y-4"
         >
           <p className="text-lg md:text-xl text-muted leading-relaxed max-w-xl">
-            I&apos;m open to research collaborations, internships, and opportunities to
+            I&apos;m open to werkstudent, internships, and opportunities to
             work on advanced AI engineering projects.
           </p>
           <br />

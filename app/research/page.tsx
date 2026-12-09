@@ -73,7 +73,14 @@ export default function ResearchPage() {
               );
             })}
           </div>
-
+          {/* Award note */}
+          <div className="rounded-lg border border-acid/30 bg-acid/5 p-4 mb-8 flex items-center gap-3">
+            <Award className="h-5 w-5 text-acid" aria-hidden="true" />
+            <div>
+              <p className="font-mono text-xs text-acid font-medium">ICAART 2026</p>
+              <p className="text-sm text-text">AudiTron: Secure AI-Orchestrated Auditing with Privilege-Gated Data Actions — accepted at the 18th International Conference on Agents and Artificial Intelligence</p>
+            </div>
+          </div>
           {/* Highlights */}
           <div className="mb-10">
             <h2 className="font-display text-xl font-medium text-text mb-4 flex items-center gap-2">
@@ -111,15 +118,6 @@ export default function ResearchPage() {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* Award note */}
-          <div className="rounded-lg border border-acid/30 bg-acid/5 p-4 mb-8 flex items-center gap-3">
-            <Award className="h-5 w-5 text-acid" aria-hidden="true" />
-            <div>
-              <p className="font-mono text-xs text-acid font-medium">ICAART 2026</p>
-              <p className="text-sm text-text">AudiTron: Secure AI-Orchestrated Auditing with Privilege-Gated Data Actions — accepted at the 18th International Conference on Agents and Artificial Intelligence</p>
             </div>
           </div>
         </div>

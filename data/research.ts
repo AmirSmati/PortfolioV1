@@ -53,41 +53,18 @@ export const researchDetails = {
       "Access auditing in regulated environments (finance, telecom, public administration) remains manual and fragmented. AUDITRON demonstrates that strict LLM isolation combined with role-based privilege enforcement can safely automate audit workflows while maintaining compliance. The architecture avoids RAG's secondary vector databases and plugin systems' brittle ACLs, instead using the operational database directly with server-side enforcement.",
     mermaidDiagrams: [
       {
-        title: "AUDITRON High-Level Architecture (Figure 1)",
+        title: "AUDITRON Architecture (Figure 1)",
         code: `flowchart TD
-    User[Auditor: Natural Language Query] --> LLM[LLM Layer: Intent Classification + Parameter Extraction]
-    LLM --> MCP[MCP Layer: Privilege Verification + Tool Selection]
-    MCP -->|Authorized| MCO[MCO Layer: Execute Task + Format Response]
-    MCP -->|Denied| Denial[Return Access Denied + Log DENIED]
-    MCO --> APIs[Secure APIs / Toolbox: DB Ops, CSV/PDF Extraction]
-    APIs --> DB[(Operational Database)]
-    MCO --> Log[Audit Logging: Tamper-Evident Record]
-    Denial --> Log
-
-    style LLM fill:#ff9966,stroke:#333,stroke-width:2px
-    style MCP fill:#6699ff,stroke:#333,stroke-width:2px
-    style MCO fill:#99ff66,stroke:#333,stroke-width:2px
-    style Log fill:#ff99ff,stroke:#333,stroke-width:2px
-    style DB fill:#ffff99,stroke:#333,stroke-width:2px`,
-      },
-      {
-        title: "AUDITRON Workflow - Algorithm 1 (Pseudo-code)",
-        code: `flowchart TD
-    Start([Initialize System Components]) --> Query[Auditor Submits Query]
-    Query --> Parse[LLM Parses Query → Intent + Params]
-    Parse --> Check{Intent == General?}
-    Check -->|Yes| GenAnswer[LLM Generates Answer]
-    Check -->|No| Extract[Extract Parameters]
-    Extract --> Verify{MCP Verifies Privileges?}
-    Verify -->|False| Deny[Log DENIED + Return Access Denied]
-    Verify -->|True| Execute[MCO Executes Authorized Task]
-    Execute --> LogExec[Log EXECUTED with Params]
-    Execute --> Format[Format Response: JSON + Human-Readable]
-    GenAnswer --> Return[Return Structured Response]
-    Deny --> Return
-    LogExec --> Return
-    Format --> Return
-    Return --> End([Structured Response + Audit Trail])`,
+    Start[Auditor submits natural language query] --> LLM[LLM Layer<br/>Intent classification & argument extraction]
+    LLM --> MCP[MCP Layer<br/>Privilege verification<br/>Tool/API selection]
+    MCP --> Auth{Authorized?}
+    Auth -->|No| Deny[Return denial message<br/>Log as DENIED]
+    Auth -->|Yes| MCO[MCO Layer<br/>Execute task / API call<br/>Format response]
+    MCO --> SecureAPIs[Secure APIs / Toolbox<br/>DB operations<br/>CSV/PDF extraction]
+    SecureAPIs --> DB[Operational Database]
+    MCO --> Log[Audit Logging<br/>Tamper-evident record of all actions]
+    MCO --> Output[Return JSON + human-readable output]
+    Deny --> Log`,
       },
       {
         title: "Audit Completion Time Comparison (Figure 2)",
@@ -147,9 +124,9 @@ xychart-beta
     Threat --> Access[Unauthorized Data Access]
     Threat --> Escalate[Privilege Escalation]
 
-    Inject --> Mitigation1[LLM Output Treated as Untrusted\nAccess Control Re-validates Every Operation]
-    Access --> Mitigation2[LLM Cannot Query DB Directly\nAll Retrieval via Access Control Checks]
-    Escalate --> Mitigation3[RBAC Enforces Capability Boundaries\nRoles Cannot Exceed Defined Permissions]
+    Inject --> Mitigation1[LLM Output Treated as Untrusted<br/>Access Control Re-validates Every Operation]
+    Access --> Mitigation2[LLM Cannot Query DB Directly<br/>All Retrieval via Access Control Checks]
+    Escalate --> Mitigation3[RBAC Enforces Capability Boundaries<br/>Roles Cannot Exceed Defined Permissions]
 
     Mitigation1 --> Principle[Core Principle: Separation of Concerns]
     Mitigation2 --> Principle

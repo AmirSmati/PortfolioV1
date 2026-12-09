@@ -6,7 +6,7 @@ export const site = {
   location: "Munich, Germany",
   github: "https://github.com/AmirSmati",
   linkedin: "https://www.linkedin.com/in/amir-smati-234413247/",
-  availability: "Open to research collaborations & internships",
+  availability: "Open to werkstudent, internships & research collaborations",
 } as const;
 
 export const navItems = [
