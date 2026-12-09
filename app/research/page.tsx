@@ -1,4 +1,5 @@
 import { ResearchList } from "@/components/research-list";
+import { HighlightCard } from "@/components/research-highlight-card";
 import { research } from "@/data/research";
 import {
   Brain,
@@ -20,24 +21,34 @@ const researchStats = [
 
 const researchHighlights = [
   {
+    id: "auditron",
     title: "AudiTron: Secure AI Auditing",
-    description: "Privilege-gated data actions with MCP/MCO layers. LLM isolated from execution. 3-7× audit time reduction (45-70min → 10-15min). 95-100% accuracy across complexity. ICAART 2026 accepted.",
-    topics: ["Access Auditing", "MCP/MCO", "RBAC/ABAC", "ICAART 2026"],
-    status: "Published",
+    shortDesc: "Privilege-gated data actions with MCP/MCO layers. LLM isolated from execution.",
+    description: "Research on a secure AI-orchestrated auditing architecture implementing privilege-gated data actions and function-scoped control. Layers MCP and MCO over an LLM for natural auditor–AI interaction with strict privilege verification. Evaluation: 3-7× audit time reduction (45-70min → 10-15min), 95-100% accuracy across complexity. ICAART 2026 accepted.",
+    topics: ["Access Auditing", "MCP/MCO", "RBAC/ABAC", "ICAART 2026"] as string[],
+    status: "Published" as const,
+    accentColor: "acid" as const,
+    icon: "shield",
+    metrics: [
+      { label: "Time Reduction", value: "3–7×", icon: "clock" },
+      { label: "Accuracy", value: "95–100%", icon: "target" },
+    ],
   },
   {
+    id: "ocuilra",
     title: "Ocuilra: Decider LLMs & LLMLingua Pipeline",
-    description: "Type-aware context compaction: generative LLM chunking → Strands Decider classification (5 knowledge types) → type-aware routing → LLMLingua compression. Constraints preserved verbatim. Evaluation framework for segmentation, classification, preservation metrics.",
-    topics: ["Strands Decider", "LLMLingua", "Context Compaction", "Knowledge Types"],
-    status: "In Progress",
+    shortDesc: "Type-aware context compaction: chunking → classification → routing → compression.",
+    description: "A practical introduction to Strands Decider (decision models for structured choices) and LLMLingua (prompt compression via token-importance estimation). Proposes a type-aware context compaction pipeline: generative LLM semantic chunking → Strands Decider classification into 5 knowledge types (Constraint, Procedural, Belief, Preference, Episodic) → type-aware preservation → LLMLingua compression → prompt reconstruction. Includes evaluation framework for segmentation quality, classification accuracy, constraint preservation, and downstream task performance.",
+    topics: ["Strands Decider", "LLMLingua", "Context Compaction", "Knowledge Types"] as string[],
+    status: "In Progress" as const,
+    accentColor: "accent-secondary" as const,
+    icon: "brain",
+    metrics: [
+      { label: "Knowledge Types", value: "5", icon: "sparkles" },
+      { label: "Pipeline Stages", value: "4", icon: "zap" },
+    ],
   },
 ] as const;
-
-const statusStyles = {
-  Published: "bg-acid/20 text-acid border-acid/30",
-  "In Progress": "bg-accent/20 text-accent border-accent/30",
-  Exploring: "bg-accent-secondary/20 text-accent-secondary border-accent-secondary/30",
-} as const;
 
 export default function ResearchPage() {
   return (
@@ -83,40 +94,15 @@ export default function ResearchPage() {
           </div>
           {/* Highlights */}
           <div className="mb-10">
-            <h2 className="font-display text-xl font-medium text-text mb-4 flex items-center gap-2">
-              <Lightbulb className="h-5 w-5 text-accent-secondary" aria-hidden="true" />
-              Research Highlights
-            </h2>
-            <div className="space-y-4">
-              {researchHighlights.map((highlight) => (
-                <div
-                  key={highlight.title}
-                  className="rounded-lg border border-line bg-surface/50 p-5 hover:border-accent/30 transition-colors"
-                >
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="font-display text-lg font-medium text-text">{highlight.title}</h3>
-                        <span
-                          className={`font-mono text-xs px-2 py-1 rounded-full border ${statusStyles[highlight.status as keyof typeof statusStyles]}`}
-                        >
-                          {highlight.status}
-                        </span>
-                      </div>
-                      <p className="text-sm text-muted mb-3">{highlight.description}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {highlight.topics.map((topic) => (
-                          <span
-                            key={topic}
-                            className="font-mono text-xs px-2 py-1 rounded bg-accent-secondary/10 border border-accent-secondary/20 text-accent-secondary"
-                          >
-                            {topic}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="font-display text-xl font-medium text-text flex items-center gap-2">
+                <Lightbulb className="h-5 w-5 text-accent-secondary" aria-hidden="true" />
+                Research Highlights
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {researchHighlights.map((highlight, index) => (
+                <HighlightCard key={highlight.id} highlight={highlight} index={index} />
               ))}
             </div>
           </div>
